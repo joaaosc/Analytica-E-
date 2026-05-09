@@ -15,15 +15,65 @@ class InstitutionSeed:
     latitude: float
     longitude: float
     country: str = "Brasil"
+    aliases: tuple[str, ...] = ()
+    domains: tuple[str, ...] = ()
 
 
 INSTITUTION_SEEDS: tuple[InstitutionSeed, ...] = (
-    InstitutionSeed("UFRJ", "Rio de Janeiro", "RJ", -22.9068, -43.1729),
-    InstitutionSeed("UFMG", "Belo Horizonte", "MG", -19.9167, -43.9345),
-    InstitutionSeed("UFOP", "Ouro Preto", "MG", -20.3856, -43.5036),
-    InstitutionSeed("USP", "São Paulo", "SP", -23.5505, -46.6333),
-    InstitutionSeed("SENAI", "Brasília", "DF", -15.7939, -47.8828),
-    InstitutionSeed("CETEM", "Rio de Janeiro", "RJ", -22.9068, -43.1729),
+    InstitutionSeed(
+        "UFRJ",
+        "Rio de Janeiro",
+        "RJ",
+        -22.9068,
+        -43.1729,
+        aliases=("Universidade Federal do Rio de Janeiro", "COPPE UFRJ"),
+        domains=("ufrj.br", "coppe.ufrj.br"),
+    ),
+    InstitutionSeed(
+        "UFMG",
+        "Belo Horizonte",
+        "MG",
+        -19.9167,
+        -43.9345,
+        aliases=("Universidade Federal de Minas Gerais",),
+        domains=("ufmg.br",),
+    ),
+    InstitutionSeed(
+        "UFOP",
+        "Ouro Preto",
+        "MG",
+        -20.3856,
+        -43.5036,
+        aliases=("Universidade Federal de Ouro Preto",),
+        domains=("ufop.br",),
+    ),
+    InstitutionSeed(
+        "USP",
+        "São Paulo",
+        "SP",
+        -23.5505,
+        -46.6333,
+        aliases=("Universidade de São Paulo", "Universidade de Sao Paulo"),
+        domains=("usp.br",),
+    ),
+    InstitutionSeed(
+        "SENAI",
+        "Brasília",
+        "DF",
+        -15.7939,
+        -47.8828,
+        aliases=("Serviço Nacional de Aprendizagem Industrial", "SENAI CIMATEC"),
+        domains=("senai.br", "portaldaindustria.com.br", "senaicimatec.com.br"),
+    ),
+    InstitutionSeed(
+        "CETEM",
+        "Rio de Janeiro",
+        "RJ",
+        -22.9068,
+        -43.1729,
+        aliases=("Centro de Tecnologia Mineral",),
+        domains=("cetem.gov.br",),
+    ),
 )
 
 KEYWORDS: tuple[str, ...] = (
@@ -37,6 +87,74 @@ KEYWORDS: tuple[str, ...] = (
     "energia",
     "indústria",
 )
+
+KEYWORD_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "transição energética": (
+        "energia limpa",
+        "energias renováveis",
+        "energia renovável",
+        "transicao energetica",
+    ),
+    "descarbonização": (
+        "baixo carbono",
+        "carbono neutro",
+        "neutralidade de carbono",
+        "redução de emissões",
+        "captura de carbono",
+        "CO2",
+        "CCUS",
+        "descarbonizacao",
+    ),
+    "hidrogênio": (
+        "hidrogênio verde",
+        "hidrogenio",
+        "hidrogenio verde",
+        "H2",
+    ),
+    "biomassa": (
+        "bioenergia",
+        "biocombustíveis",
+        "biocombustiveis",
+        "etanol",
+        "biogás",
+        "biogas",
+    ),
+    "mineração": (
+        "mineracao",
+        "mineração sustentável",
+        "mineracao sustentavel",
+        "recursos minerais",
+        "minerais críticos",
+        "minerais criticos",
+        "tecnologia mineral",
+    ),
+    "siderurgia": (
+        "aço verde",
+        "aco verde",
+        "metalurgia",
+        "ferro gusa",
+        "redução direta",
+        "reducao direta",
+    ),
+    "eficiência energética": (
+        "eficiencia energetica",
+        "uso eficiente de energia",
+        "conservação de energia",
+        "conservacao de energia",
+    ),
+    "energia": (
+        "energia elétrica",
+        "energia eletrica",
+        "sistemas energéticos",
+        "sistemas energeticos",
+    ),
+    "indústria": (
+        "industria",
+        "processos industriais",
+        "indústria sustentável",
+        "industria sustentavel",
+    ),
+}
 
 # Small gazetteer for MVP geocoding. Expand this list as PID coverage grows.
 CITY_COORDS: dict[str, tuple[str, float, float]] = {

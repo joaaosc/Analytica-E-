@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-from processors.config import CITY_COORDS, InstitutionSeed
+from processors.config import CITY_COORDS, KEYWORD_SYNONYMS, InstitutionSeed
 
 
 def strip_accents(value: str) -> str:
@@ -24,14 +24,15 @@ def normalize_text(value: str) -> str:
 
 
 def detect_keywords(text: str, keywords: tuple[str, ...]) -> list[str]:
-    """Detect configured keywords using accent-insensitive matching."""
+    """Detect configured keywords and their synonyms."""
 
     normalized_text = f" {normalize_text(text)} "
     detected: list[str] = []
 
     for keyword in keywords:
-        normalized_keyword = normalize_text(keyword)
-        if f" {normalized_keyword} " in normalized_text:
+        terms = (keyword, *KEYWORD_SYNONYMS.get(keyword, ()))
+        normalized_terms = [normalize_text(term) for term in terms]
+        if any(f" {term} " in normalized_text for term in normalized_terms):
             detected.append(keyword)
 
     return detected
